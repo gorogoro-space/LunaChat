@@ -61,6 +61,7 @@
 - BlockPhysicsEvent、VehicleMoveEvent など発生頻度が極端に高いイベントは使わない
 - メインスレッドでファイルや DB の同期 I/O をしない(起動時・リロード時に一度だけ行う小さなファイルの読み込みは除く)
 - メインスレッドで外部と通信しない。Mojang のサーバーへの問い合わせ(名前から UUID を引くなど)はしない。プレイヤーを名前で探すときは、オンラインの人とサーバーのキャッシュだけを見る(`UtilityBukkit.getOfflinePlayer` は `Bukkit.getOfflinePlayerIfCached` を使う)
+- `uuidcache.yml` は、ログインで名前が新しく記録されたとき・変わったときだけ、専用の書き込みスレッド(`UUIDCacheData#requestSave`)で保存する。メインスレッドで保存しない
 - 定期タスクは最小限にし、追加するときは頻度と理由を設計案に書く(今あるのは、BAN・ミュートの期限を確かめる `ExpireCheckTask` だけ。非同期で 30 秒ごと)
 
 ### チャットの受け取り

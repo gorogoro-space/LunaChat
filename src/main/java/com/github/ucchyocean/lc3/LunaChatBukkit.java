@@ -146,6 +146,8 @@ public class LunaChatBukkit extends JavaPlugin implements PluginInterface {
         if (expireCheckerTask != null) {
             expireCheckerTask.cancel();
         }
+        // UUIDキャッシュの書き込みスレッドの停止(予約済みの書き込みは最大30秒待つ)
+        if (uuidCacheData != null) uuidCacheData.shutdown();
     }
 
     /**

@@ -125,9 +125,10 @@ public class BukkitEventListener implements Listener {
         LunaChatConfig config = LunaChat.getConfig();
         Player player = event.getPlayer();
 
-        // UUIDをキャッシュ
-        LunaChat.getUUIDCacheData().put(player.getUniqueId().toString(), player.getName());
-        LunaChat.getUUIDCacheData().save();
+        // UUIDをキャッシュ(名前が変わったときだけ、別スレッドで保存する)
+        if (LunaChat.getUUIDCacheData().put(player.getUniqueId().toString(), player.getName())) {
+            LunaChat.getUUIDCacheData().requestSave();
+        }
 
         // 強制参加チャンネル設定を確認し、参加させる
         forceJoinToForceJoinChannels(player);
