@@ -30,7 +30,7 @@ public class IMEConverter {
     private static final String SOCIAL_IME_URL =
             "https://www.social-ime.com/api/?string=";
     private static final String GOOGLE_IME_URL =
-            "https://www.google.com/transliterate?langpair=ja-Hira|ja&text=";
+            "https://www.google.com/transliterate?langpair=ja-Hira%7Cja&text="; // URI.create は | を受け付けないので %7C にする
 
     /**
      * GoogleIMEを使って変換する
@@ -90,7 +90,8 @@ public class IMEConverter {
 
             return parseJson(json);
 
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
+            // 想定外の例外(URL の不正・JSON の解析の失敗など)でも、通信の失敗と同じ扱いにする(発言を消さない)
             e.printStackTrace();
         } finally {
             if (urlconn != null) {
